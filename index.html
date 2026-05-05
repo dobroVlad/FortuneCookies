@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Печиво передбачень</title>
+    <!-- Підключення сучасних шрифтів -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Твоє передбачення на сьогодні</h1>
+            <p>Дізнайся, що готує для тебе доля</p>
+        </header>
+
+        <main class="cookie-section">
+            <div class="cookie-wrapper" id="cookie-wrapper">
+                <div class="cookie" id="cookie">
+                    
+                    <!-- Група задніх шарів, що левітують -->
+                    <div class="levitating-group back-group">
+                        <img src="images/left-back.png" class="cookie-half left back" alt="Ліва задня">
+                        <img src="images/right-back.png" class="cookie-half right back" alt="Права задня">
+                    </div>
+                    
+                    <!-- Папірець з текстом, що також левітує -->
+                    <div class="levitating-group paper-group">
+                        <div class="paper" id="paper">
+                            <p id="fortune-text"></p>
+                        </div>
+                    </div>
+
+                    <!-- Група передніх шарів, що левітують -->
+                    <div class="levitating-group front-group">
+                        <img src="images/cookie-whole.png" class="cookie-whole" id="cookie-whole" alt="Ціле печиво">
+                        <img src="images/left-front.png" class="cookie-half left front" alt="Ліва передня">
+                        <img src="images/right-front.png" class="cookie-half right front" alt="Права передня">
+                    </div>
+
+                </div>
+            </div>
+            
+            <div class="actions">
+                <button id="action-btn" class="btn primary-btn">Відкрити печиво</button>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

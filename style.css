@@ -1,0 +1,255 @@
+:root {
+    --bg-gradient: radial-gradient(circle at center, #2b1f3d 0%, #110c18 100%);
+    --text-color: #fce8cc;
+    --paper-bg: #fdf5e6;
+    --paper-text: #5c3a21;
+    --btn-bg: linear-gradient(135deg, #ff7e5f 0%, #feb47b 100%);
+    --btn-hover: linear-gradient(135deg, #feb47b 0%, #ff7e5f 100%);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--bg-gradient);
+    color: var(--text-color);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.app-container {
+    text-align: center;
+    width: 100%;
+    max-width: 800px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3rem;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(to right, #ffd700, #ff8c00);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0px 4px 15px rgba(255, 140, 0, 0.3);
+}
+
+header p {
+    font-size: 1.1rem;
+    opacity: 0.8;
+}
+
+.cookie-section {
+    position: relative;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.cookie-wrapper {
+    position: relative;
+    width: 250px;
+    height: 180px;
+    margin-bottom: 2rem;
+    cursor: pointer;
+    perspective: 1000px;
+}
+
+.cookie {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.3s ease;
+}
+
+.cookie-wrapper:hover .cookie:not(.open):not(.shake) {
+    transform: scale(1.05);
+}
+
+.cookie-half {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1), opacity 0s;
+    object-fit: contain;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.cookie-half.left {
+    transform: translateX(-8px) scale(0.75, -0.75);
+}
+
+.cookie-half.right {
+    transform: translateX(8px) scale(0.75, -0.75);
+}
+
+.cookie-half.back { z-index: 1; }
+.cookie-half.front { z-index: 3; }
+
+.cookie-whole {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    z-index: 4;
+    transition: opacity 0s;
+}
+
+.cookie.cracked .cookie-whole {
+    opacity: 0;
+}
+
+.cookie.cracked .cookie-half {
+    opacity: 1;
+}
+.levitating-group {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    animation: levitate 3.5s ease-in-out infinite;
+}
+
+.back-group { z-index: 1; }
+.paper-group { z-index: 2; animation: levitate-small 3.5s ease-in-out infinite; }
+.front-group { z-index: 3; }
+
+@keyframes levitate {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+@keyframes levitate-small {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+.paper {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 640px;
+    max-width: 90vw;
+    height: 65px;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    background: var(--paper-bg);
+    color: var(--paper-text);
+    padding: 0 3.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5), inset 0 0 10px rgba(139, 69, 19, 0.1);
+    transition: clip-path 0.8s cubic-bezier(0.4, 0, 0.2, 1), opacity 0s;
+    background-image: url('data:image/svg+xml;utf8,<svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="4" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23noise)" opacity="0.08"/></svg>');
+    border: 1px solid rgba(139, 69, 19, 0.2);
+    /* Initially hidden in the center */
+    clip-path: polygon(50% 0%, 50% 2%, 50% 100%, 50% 98%);
+    pointer-events: none;
+}
+
+.paper p {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.3rem;
+    line-height: 1.3;
+    font-weight: 500;
+}
+
+/* --- ANIMATIONS --- */
+
+.shake {
+    animation: cookieShake 0.6s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes cookieShake {
+    0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+    15% { transform: translate3d(-5px, -2px, 0) rotate(-3deg); }
+    30% { transform: translate3d(5px, 2px, 0) rotate(3deg); }
+    45% { transform: translate3d(-7px, -4px, 0) rotate(-4deg); }
+    60% { transform: translate3d(7px, 4px, 0) rotate(4deg); }
+    75% { transform: translate3d(-3px, -1px, 0) rotate(-2deg); }
+}
+
+/* Open state */
+.cookie.open .left {
+    transform: translateX(-340px) translateY(20px) scale(0.75, -0.75) rotate(25deg);
+}
+
+.cookie.open .right {
+    transform: translateX(340px) translateY(20px) scale(0.75, -0.75) rotate(-25deg);
+}
+
+.cookie.cracked .paper {
+    opacity: 1;
+}
+
+.cookie.open .paper {
+    clip-path: polygon(1% 0%, 99% 2%, 100% 100%, 0% 98%);
+}
+
+.btn {
+    padding: 1rem 2.5rem;
+    font-size: 1.2rem;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(255, 126, 95, 0.4);
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.primary-btn {
+    background: var(--btn-bg);
+}
+
+.primary-btn:hover {
+    background: var(--btn-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 126, 95, 0.6);
+}
+
+.primary-btn:active {
+    transform: translateY(1px);
+}
+
+/* Optional glowing effect for the cookie */
+.cookie-wrapper::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 200px;
+    height: 100px;
+    background: rgba(255, 165, 0, 0.2);
+    filter: blur(50px);
+    transform: translate(-50%, -50%);
+    z-index: -1;
+    transition: opacity 0.5s ease;
+}
+
+.cookie.open + .cookie-wrapper::after {
+    opacity: 0;
+}
